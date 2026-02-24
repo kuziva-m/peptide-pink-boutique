@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300;500;700&family=Quicksand:wght@300;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* --- CUSTOM BUBBLY THEME --- */
+  --color-soft-pink: #ffdae9;
+  --color-bubblegum: #ff85b3;
+  --color-hot-pink: #f24c82;
+  --color-cute-bg: #fff5f8;
+  --color-doll-text: #4a1d2e;
+
+  --font-heading: "Fredoka", sans-serif;
+  --font-body: "Quicksand", sans-serif;
+
+  --radius-bubbly: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-cute-bg text-doll-text font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold uppercase tracking-wide text-hot-pink;
+  }
+}
+
+/* Base "Bubbly" Animation for that cute feel */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
