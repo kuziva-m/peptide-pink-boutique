@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import { ShoppingBag, Heart, Menu } from "lucide-react";
+import { useCart } from "../lib/CartContext"; // <-- 1. Import the cart context
 
 export default function Navbar() {
+  const { cartCount, setIsCartOpen } = useCart(); // <-- 2. Bring in the cart actions
+
   return (
     <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-soft-pink py-4 px-6">
       <div className="container mx-auto flex justify-between items-center">
@@ -35,12 +38,19 @@ export default function Navbar() {
 
         {/* ACTIONS */}
         <div className="flex items-center gap-4">
-          <button className="relative p-2 text-hot-pink hover:bg-soft-pink rounded-full transition-colors">
+          {/* 3. Update this button to open the drawer and show the real count */}
+          <button
+            onClick={() => setIsCartOpen(true)}
+            className="relative p-2 text-hot-pink hover:bg-soft-pink rounded-full transition-colors cursor-pointer"
+          >
             <ShoppingBag size={24} />
-            <span className="absolute top-0 right-0 bg-bubblegum text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center border-2 border-white">
-              0
-            </span>
+            {cartCount > 0 && (
+              <span className="absolute top-0 right-0 bg-bubblegum text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center border-2 border-white">
+                {cartCount}
+              </span>
+            )}
           </button>
+
           <button className="md:hidden text-hot-pink">
             <Menu size={24} />
           </button>
