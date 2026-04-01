@@ -2,7 +2,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* --- CUSTOM BUBBLY THEME --- */
   --color-soft-pink: #ffdae9;
   --color-bubblegum: #ff85b3;
   --color-hot-pink: #f24c82;
@@ -11,13 +10,11 @@
 
   --font-heading: "Fredoka", sans-serif;
   --font-body: "Quicksand", sans-serif;
-
-  --radius-bubbly: 2rem;
 }
 
 @layer base {
   body {
-    @apply bg-cute-bg text-doll-text font-body antialiased;
+    @apply bg-cute-bg text-doll-text font-body antialiased overflow-x-hidden;
   }
   h1,
   h2,
@@ -27,19 +24,88 @@
   }
 }
 
-/* Base "Bubbly" Animation for that cute feel */
-@keyframes float {
-  0% {
-    transform: translateY(0px);
+/* --- EXTREME ANIMATION ENGINE --- */
+@keyframes float-extreme {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-30px) rotate(5deg) scale(1.05);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-15px) rotate(-5deg) scale(1.1);
   }
-  100% {
-    transform: translateY(0px);
+  75% {
+    transform: translateY(-40px) rotate(2deg) scale(0.95);
   }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+@keyframes drift-across-1 {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    transform: translate(50px, -80px) rotate(15deg);
+  }
+  66% {
+    transform: translate(-30px, 40px) rotate(-10deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+}
+
+@keyframes drift-across-2 {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    transform: translate(-60px, 60px) rotate(-20deg);
+  }
+  66% {
+    transform: translate(40px, -30px) rotate(15deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+}
+
+@keyframes pulse-glow-extreme {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.5);
+    filter: blur(30px);
+  }
+}
+
+@keyframes spin-slow-custom {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-extreme {
+  animation: float-extreme 8s ease-in-out infinite;
+}
+.animate-drift-1 {
+  animation: drift-across-1 12s ease-in-out infinite;
+}
+.animate-drift-2 {
+  animation: drift-across-2 15s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow-extreme 6s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow-custom 20s linear infinite;
 }
