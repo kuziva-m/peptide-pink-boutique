@@ -29,15 +29,7 @@ function App() {
         <main className="flex-grow">
           <Routes>
             {/* Home Page Route */}
-            <Route
-              path="/"
-              element={
-                <>
-                  <Hero />
-                  <Home />
-                </>
-              }
-            />
+            <Route path="/" element={<Home />} />
 
             {/* Shop Catalog Route */}
             <Route path="/shop" element={<Shop />} />

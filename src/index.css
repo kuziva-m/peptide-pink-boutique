@@ -2,11 +2,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-soft-pink: #ffdae9;
-  --color-bubblegum: #ff85b3;
-  --color-hot-pink: #f24c82;
-  --color-cute-bg: #fff5f8;
-  --color-doll-text: #4a1d2e;
+  /* --- CLIENT'S NEW LUXURY PALETTE --- */
+  --color-soft-pink: #fce7ec;
+  --color-bubblegum: #ffb0c7;
+  --color-hot-pink: #ffc4d6;
+  --color-cute-bg: #fff5f7;
+  --color-doll-text: #2b1a12;
 
   --font-heading: "Fredoka", sans-serif;
   --font-body: "Quicksand", sans-serif;
@@ -24,7 +25,7 @@
   }
 }
 
-/* --- EXTREME ANIMATION ENGINE --- */
+/* --- EXTREME ANIMATION ENGINE (Restored!) --- */
 @keyframes float-extreme {
   0%,
   100% {
